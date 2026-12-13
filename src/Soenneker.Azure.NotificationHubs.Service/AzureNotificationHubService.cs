@@ -20,7 +20,8 @@ public sealed class AzureNotificationHubService : IAzureNotificationHubService
     {
         _logger = logger;
         _configuration = configuration;
-        _client = new AsyncSingleton<NotificationHubClient>(CreateClient);
+        _client = new AsyncSingleton<NotificationHubClient>(this,
+            static (state, _) => new ValueTask<NotificationHubClient>(((AzureNotificationHubService)state).CreateClient()));
     }
 
     private NotificationHubClient CreateClient()
